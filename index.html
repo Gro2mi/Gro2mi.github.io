@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gro2mi</title>
+  <meta name="description" content="Mechanical engineer turned atmospheric and cryospheric scientist, specializing in numerical modeling of snow avalanche dynamics.">
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1d2330;
+      --muted: #5b6475;
+      --border: #e2e6ee;
+      --accent: #2f6fb3;
+      --accent-soft: #e6effa;
+      --tag-bg: #eef1f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11151c;
+        --card: #191f29;
+        --text: #e6e9ef;
+        --muted: #9aa3b2;
+        --border: #2a3240;
+        --accent: #7fb2ea;
+        --accent-soft: #1d2b3d;
+        --tag-bg: #232b38;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main { max-width: 860px; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
+    header { margin-bottom: 3rem; }
+    h1 { font-size: 2.4rem; margin: 0 0 .5rem; letter-spacing: -0.02em; }
+    .lead { font-size: 1.2rem; color: var(--muted); max-width: 40em; margin: 0 0 1.25rem; }
+    .links { display: flex; gap: .75rem; flex-wrap: wrap; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn {
+      display: inline-block; padding: .4rem .9rem; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--card); font-size: .95rem;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    h2 { font-size: 1.3rem; margin: 2.5rem 0 1rem; }
+    .grid { display: grid; gap: 1rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem 1.4rem;
+    }
+    .card h3 { margin: 0 0 .25rem; font-size: 1.15rem; }
+    .card .role { font-size: .85rem; color: var(--muted); margin: 0 0 .6rem; }
+    .card p { margin: 0 0 .8rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .9rem; padding: 0; list-style: none; }
+    .tags li { background: var(--tag-bg); color: var(--muted); font-size: .8rem; padding: .1rem .55rem; border-radius: 4px; }
+    .card .actions { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .95rem; }
+    .card .actions a.primary { font-weight: 600; }
+    footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Gro2mi</h1>
+    <p class="lead">
+      Mechanical engineer turned atmospheric and cryospheric scientist, specializing in
+      numerical modeling of snow avalanche dynamics &mdash; and tinkering on the side.
+    </p>
+    <div class="links">
+      <a class="btn" href="https://github.com/Gro2mi">GitHub</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3>avalanchers</h3>
+        <p class="role">Author</p>
+        <p>
+          GPU-accelerated avalanche simulation written in Rust on WebGPU. A depth-averaged
+          material point method (DAMPM) for runout and flow routing, aimed at calibrating
+          friction parameters. Runs natively via CLI and Python bindings, or straight in the
+          browser: load a DEM, draw release areas, set parameters and simulate.
+        </p>
+        <ul class="tags"><li>Rust</li><li>WebGPU</li><li>WASM</li><li>Python</li><li>Avalanche dynamics</li></ul>
+        <div class="actions">
+          <a class="primary" href="https://gro2mi.github.io/avalanchers/">Live demo &rarr;</a>
+          <a href="https://github.com/Gro2mi/avalanchers">Source</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>AlpineMaps renderer / weBIGeo</h3>
+        <p class="role">Contributor &middot; fork of <a href="https://github.com/AlpineMapsOrg/renderer">AlpineMapsOrg/renderer</a></p>
+        <p>
+          3D terrain renderer behind AlpineMaps.org and weBIGeo, a WebGPU engine for
+          geodata visualization in the browser. My fork hosts development builds for
+          WebAssembly and Android.
+        </p>
+        <ul class="tags"><li>C++</li><li>Qt</li><li>OpenGL</li><li>WebGPU</li><li>WASM</li></ul>
+        <div class="actions">
+          <a class="primary" href="https://gro2mi.github.io/alpinemapsrenderer/wasm_mt/alpineapp/alpineapp.html">Launch app &rarr;</a>
+          <a href="https://gro2mi.github.io/alpinemapsrenderer/">All builds</a>
+          <a href="https://github.com/Gro2mi/alpinemapsrenderer">Source</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>TeXperiment</h3>
+        <p class="role">Author</p>
+        <p>
+          A local, no-compile LaTeX editor: renders <code>.tex</code> content as styled blocks
+          with live math and writes edits straight back to the source files.
+        </p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>KaTeX</li><li>LaTeX</li></ul>
+        <div class="actions">
+          <a class="primary" href="https://github.com/Gro2mi/TeXperiment">Source &rarr;</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    &copy; <span id="year">2026</span> Gro2mi &middot; hosted on GitHub Pages
+  </footer>
+</main>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
