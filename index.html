@@ -5,134 +5,207 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gro2mi</title>
   <meta name="description" content="Mechanical engineer turned atmospheric and cryospheric scientist, specializing in numerical modeling of snow avalanche dynamics.">
+  <link rel="preload" as="image" href="img/top_landscape_1280.jpg"
+        imagesrcset="img/top_landscape_1280.jpg 1280w, img/top_landscape_2560.jpg 2560w" imagesizes="100vw">
   <style>
+    /* Palette from markusrampp.eu */
     :root {
-      --bg: #f7f8fa;
-      --card: #ffffff;
-      --text: #1d2330;
-      --muted: #5b6475;
-      --border: #e2e6ee;
-      --accent: #2f6fb3;
-      --accent-soft: #e6effa;
-      --tag-bg: #eef1f5;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #11151c;
-        --card: #191f29;
-        --text: #e6e9ef;
-        --muted: #9aa3b2;
-        --border: #2a3240;
-        --accent: #7fb2ea;
-        --accent-soft: #1d2b3d;
-        --tag-bg: #232b38;
-      }
+      --bg: #000;
+      --content: #1a1c1d;
+      --card: #141617;
+      --text: #ccc;
+      --heading: #fff;
+      --muted: #8f8b78;
+      --border: #333;
+      --accent: #cf6363;
+      --accent-dark: #752424;
+      --accent-darker: #4e1818;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-wrap: break-word;
     }
-    main { max-width: 860px; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
-    header { margin-bottom: 3rem; }
-    h1 { font-size: 2.4rem; margin: 0 0 .5rem; letter-spacing: -0.02em; }
-    .lead { font-size: 1.2rem; color: var(--muted); max-width: 40em; margin: 0 0 1.25rem; }
-    .links { display: flex; gap: .75rem; flex-wrap: wrap; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    h1, h2, h3 { color: var(--heading); }
+    a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent); }
+    a:hover { text-decoration-color: var(--accent-dark); }
+    code { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      height: min(70vh, 640px);
+      min-height: 380px;
+      overflow: hidden;
+    }
+    .hero img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 50% 40%;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 70%, var(--content) 100%);
+    }
+    .hero-text {
+      position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
+      max-width: 920px; margin: 0 auto; padding: 0 1.5rem 2rem;
+    }
+    .title-row { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0 0 .4rem; }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0; letter-spacing: -0.01em;
+      text-shadow: 0 2px 12px rgba(0,0,0,.6);
+    }
+    .lead {
+      font-size: 1.2rem; max-width: 38em; margin: 0; color: #fff;
+      text-shadow: 0 1px 8px rgba(0,0,0,.7);
+    }
     .btn {
-      display: inline-block; padding: .4rem .9rem; border-radius: 6px;
-      border: 1px solid var(--border); background: var(--card); font-size: .95rem;
+      display: inline-block; padding: .4rem 1rem; border-radius: 5px;
+      border: 1px solid var(--accent); background: rgba(0,0,0,.5);
+      color: #fff; text-decoration: none; font-size: .95rem;
     }
-    .btn:hover { border-color: var(--accent); text-decoration: none; }
-    h2 { font-size: 1.3rem; margin: 2.5rem 0 1rem; }
-    .grid { display: grid; gap: 1rem; }
+    .btn:hover { background: var(--accent-darker); }
+
+    /* Content */
+    .content { background: var(--content); }
+    main { max-width: 920px; margin: 0 auto; padding: 1rem 1.5rem 3rem; }
+    h2 {
+      font-size: 1.4rem; margin: 1.5rem 0 1.25rem; padding-bottom: .4rem;
+      border-bottom: 2px solid var(--accent-darker);
+    }
+    .grid { display: grid; gap: 1.25rem; }
     .card {
+      display: flex; gap: 1.5rem; align-items: flex-start;
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.25rem 1.4rem;
+      border-left: 3px solid var(--accent-darker);
+      border-radius: 5px; padding: 1.25rem 1.4rem;
+      transition: border-color .15s;
     }
-    .card h3 { margin: 0 0 .25rem; font-size: 1.15rem; }
+    .card:hover { border-left-color: var(--accent); }
+    .card-body { flex: 1; min-width: 0; }
+    .card h3 { margin: 0 0 .2rem; font-size: 1.2rem; }
     .card .role { font-size: .85rem; color: var(--muted); margin: 0 0 .6rem; }
     .card p { margin: 0 0 .8rem; }
+    .preview {
+      flex: 0 0 260px; display: block;
+      border-radius: 4px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .preview img {
+      display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+      transition: transform .3s;
+    }
+    .preview:hover img { transform: scale(1.04); }
     .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .9rem; padding: 0; list-style: none; }
-    .tags li { background: var(--tag-bg); color: var(--muted); font-size: .8rem; padding: .1rem .55rem; border-radius: 4px; }
-    .card .actions { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .95rem; }
-    .card .actions a.primary { font-weight: 600; }
-    footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+    .tags li {
+      background: var(--content); border: 1px solid var(--border);
+      font-size: .8rem; padding: .05rem .55rem; border-radius: 4px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: .95rem; }
+    .actions a.primary { font-weight: 700; }
+
+    @media (max-width: 680px) {
+      .card { flex-direction: column-reverse; }
+      .preview { flex-basis: auto; width: 100%; }
+    }
+
+    footer { background: var(--bg); color: var(--muted); font-size: .85rem; }
+    footer div { max-width: 920px; margin: 0 auto; padding: 1.5rem; }
   </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Gro2mi</h1>
-    <p class="lead">
-      Mechanical engineer turned atmospheric and cryospheric scientist, specializing in
-      numerical modeling of snow avalanche dynamics &mdash; and tinkering on the side.
-    </p>
-    <div class="links">
-      <a class="btn" href="https://github.com/Gro2mi">GitHub</a>
+  <header class="hero">
+    <img src="img/top_landscape_1280.jpg"
+         srcset="img/top_landscape_1280.jpg 1280w, img/top_landscape_2560.jpg 2560w"
+         sizes="100vw" alt="Ski mountaineer standing on a snowy summit ridge above the Alps" fetchpriority="high">
+    <div class="hero-text">
+      <div class="title-row">
+        <h1>Gro2mi</h1>
+        <a class="btn" href="https://github.com/Gro2mi">GitHub</a>
+      </div>
+      <p class="lead">
+        Mechanical engineer turned atmospheric and cryospheric scientist, specializing in
+        numerical modeling of snow avalanche dynamics &mdash; and tinkering on the side.
+      </p>
     </div>
   </header>
 
-  <section>
-    <h2>Projects</h2>
-    <div class="grid">
+  <div class="content">
+  <main>
+    <section>
+      <h2>Projects</h2>
+      <div class="grid">
 
-      <article class="card">
-        <h3>avalanchers</h3>
-        <p class="role">Author</p>
-        <p>
-          GPU-accelerated avalanche simulation written in Rust on WebGPU. A depth-averaged
-          material point method (DAMPM) for runout and flow routing, aimed at calibrating
-          friction parameters. Runs natively via CLI and Python bindings, or straight in the
-          browser: load a DEM, draw release areas, set parameters and simulate.
-        </p>
-        <ul class="tags"><li>Rust</li><li>WebGPU</li><li>WASM</li><li>Python</li><li>Avalanche dynamics</li></ul>
-        <div class="actions">
-          <a class="primary" href="https://gro2mi.github.io/avalanchers/">Live demo &rarr;</a>
-          <a href="https://github.com/Gro2mi/avalanchers">Source</a>
-        </div>
-      </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>avalanchers</h3>
+            <p class="role">Author</p>
+            <p>
+              GPU-accelerated avalanche simulation written in Rust on WebGPU. A depth-averaged
+              material point method (DAMPM) for runout and flow routing that enables large-scale
+              back-calculation and ensemble forecasting of avalanches.
+              Runs natively via CLI and Python bindings, or straight in the browser.
+            </p>
+            <ul class="tags"><li>Rust</li><li>WebGPU</li><li>WASM</li><li>Python</li><li>Avalanche dynamics</li></ul>
+            <div class="actions">
+              <a class="primary" href="https://gro2mi.github.io/avalanchers/">Live demo &rarr;</a>
+              <a href="https://github.com/Gro2mi/avalanchers">Source</a>
+            </div>
+          </div>
+          <a class="preview" href="https://gro2mi.github.io/avalanchers/">
+            <img src="img/avalanchers_800.jpg" width="800" height="470" loading="lazy"
+                 alt="Simulated avalanche flow on 3D terrain, colored by peak flow thickness">
+          </a>
+        </article>
 
-      <article class="card">
-        <h3>AlpineMaps renderer / weBIGeo</h3>
-        <p class="role">Contributor &middot; fork of <a href="https://github.com/AlpineMapsOrg/renderer">AlpineMapsOrg/renderer</a></p>
-        <p>
-          3D terrain renderer behind AlpineMaps.org and weBIGeo, a WebGPU engine for
-          geodata visualization in the browser. My fork hosts development builds for
-          WebAssembly and Android.
-        </p>
-        <ul class="tags"><li>C++</li><li>Qt</li><li>OpenGL</li><li>WebGPU</li><li>WASM</li></ul>
-        <div class="actions">
-          <a class="primary" href="https://gro2mi.github.io/alpinemapsrenderer/wasm_mt/alpineapp/alpineapp.html">Launch app &rarr;</a>
-          <a href="https://gro2mi.github.io/alpinemapsrenderer/">All builds</a>
-          <a href="https://github.com/Gro2mi/alpinemapsrenderer">Source</a>
-        </div>
-      </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>AlpineMaps renderer / weBIGeo</h3>
+            <p class="role">Contributor &middot; fork of <a href="https://github.com/AlpineMapsOrg/renderer">AlpineMapsOrg/renderer</a></p>
+            <p>
+              3D terrain renderer behind AlpineMaps.org and weBIGeo. My fork features a 3D route planner.
+            </p>
+            <ul class="tags"><li>C++</li><li>Qt</li><li>OpenGL</li><li>WebGPU</li><li>WASM</li><li>Route planning</li></ul>
+            <div class="actions">
+              <a class="primary" href="https://gro2mi.github.io/alpinemapsrenderer/wasm_mt/alpineapp/alpineapp.html">Launch app &rarr;</a>
+              <a href="https://gro2mi.github.io/alpinemapsrenderer/">All builds</a>
+              <a href="https://github.com/Gro2mi/alpinemapsrenderer">Source</a>
+            </div>
+          </div>
+          <a class="preview" href="https://gro2mi.github.io/alpinemapsrenderer/wasm_mt/alpineapp/alpineapp.html">
+            <img src="img/serles_800.jpg" width="800" height="585" loading="lazy"
+                 alt="3D map of Serles mountain with a planned route">
+          </a>
+        </article>
 
-      <article class="card">
-        <h3>TeXperiment</h3>
-        <p class="role">Author</p>
-        <p>
-          A local, no-compile LaTeX editor: renders <code>.tex</code> content as styled blocks
-          with live math and writes edits straight back to the source files.
-        </p>
-        <ul class="tags"><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>KaTeX</li><li>LaTeX</li></ul>
-        <div class="actions">
-          <a class="primary" href="https://github.com/Gro2mi/TeXperiment">Source &rarr;</a>
-        </div>
-      </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>TeXperiment</h3>
+            <p class="role">Author</p>
+            <p>
+              A local, no-compile LaTeX editor: instant render of <code>.tex</code> content
+              with live math, table editing, git integration, spell checking and more.
+            </p>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>KaTeX</li><li>LaTeX</li></ul>
+            <div class="actions">
+              <a class="primary" href="https://github.com/Gro2mi/TeXperiment">Source &rarr;</a>
+            </div>
+          </div>
+        </article>
 
-    </div>
-  </section>
+      </div>
+    </section>
+  </main>
+  </div>
 
   <footer>
-    &copy; <span id="year">2026</span> Gro2mi &middot; hosted on GitHub Pages
+    <div>&copy; <span id="year">2026</span> Gro2mi &middot; hosted on GitHub Pages</div>
   </footer>
-</main>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
